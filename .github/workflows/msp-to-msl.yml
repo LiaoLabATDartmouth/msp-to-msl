@@ -1,0 +1,52 @@
+# Convert MSP to MSL using msp2lib on x86_64 Linux
+# Usage: Push to GitHub, Actions → MSP to MSL → Run workflow, download artifact
+
+name: MSP to MSL
+
+on:
+  workflow_dispatch:
+    inputs:
+      msp_url:
+        description: 'MoNA MSP URL (leave empty for default GC-MS)'
+        required: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Download and extract MSP
+        run: |
+          MSP_URL="${{ github.event.inputs.msp_url }}"
+          if [ -z "$MSP_URL" ]; then MSP_URL="https://mona.fiehnlab.ucdavis.edu/rest/downloads/retrieve/a09f9652-c7bc-48b2-9dd9-0dc4343bb360"; fi
+          curl -L -o downloaded.msp "$MSP_URL"
+          if file downloaded.msp | grep -q Zip; then
+            unzip -o downloaded.msp -d extracted
+            MSP_FILE=$(find extracted -name "*.msp" -type f | head -1)
+            mv "$MSP_FILE" input.msp
+          else
+            mv downloaded.msp input.msp
+          fi
+          ls -la input.msp
+          wc -l input.msp
+
+      - name: Install msp2lib
+        run: pip install msp2lib
+
+      - name: Convert MSP to MSL
+        run: |
+          python -m msp2lib input.msp output
+          find output -type f
+          du -sh output
+
+      - name: Upload MSL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoNA-GC-MS-MSL
+          path: output/
