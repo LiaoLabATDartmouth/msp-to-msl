@@ -4,21 +4,24 @@ Converts MoNA MSP (e.g. `MoNA-export-GC-MS_Spectra.msp`) to NIST MSL format usin
 
 ## Quick Start
 
-1. **Create a new GitHub repo** (e.g. `msp-to-msl`)
+1. **Create a new GitHub repo**: https://github.com/new?name=msp-to-msl  
+   - Leave "Add a README" **unchecked** (empty repo)
 
-2. **Push this folder** to the repo:
+2. **Log in to GitHub** (if needed):
+   ```bash
+   gh auth login
+   ```
+
+3. **Push and run**:
    ```bash
    cd run_msp_to_msl_github
-   git init
-   git add .
-   git commit -m "Add MSP to MSL workflow"
+   git add -A && git commit -m "Add workflow" 2>/dev/null || true
    git remote add origin https://github.com/YOUR_USERNAME/msp-to-msl.git
    git push -u origin main
    ```
+   The workflow runs automatically on push.
 
-3. **Run the workflow**: GitHub → Your repo → Actions → "MSP to MSL" → "Run workflow"
-
-4. **Download the artifact**: After the run completes (~5–10 min), click the run → Artifacts → download `MoNA-GC-MS-MSL`
+4. **Download the artifact**: GitHub → Your repo → Actions → click the latest run → Artifacts → `MoNA-GC-MS-MSL`
 
 5. **Use in OpenChrom**: Add the downloaded MSL folder to Preferences → Identifier → File Identifier
 

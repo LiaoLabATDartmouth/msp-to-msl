@@ -4,6 +4,8 @@
 name: MSP to MSL
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       msp_url:
